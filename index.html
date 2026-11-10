@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c4678">
+  <title>Manejo de la Hipertensión Arterial</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADMklEQVR4nO3czVFUQRSA0cFyiZG4MwhMCSMwJpNwZyQm4ELLDaDC917fwT5nScF7U90fPT81dW9u7+4v8FJvph8Ar5uASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRvJ1+AJO+f/l81KXeffx01KVel31PoAPrOfxqr8imAZ2x33s2tGNA5+30hg1tF9DZe7xbQ9sFxLEERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5Ob27n7w9rvNND3J4Jz8yRNIPUcZXMmxgNRzrKn1nAlIPWcYWdWBgNRznvVr610YiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhkIaHASwH9v/drOnEAaOsPIqo49hWnoWFPrOfkaSENHGVzJ4QFT6y0YP7DVP4Z3YSQCIhEQiYBIBEQiIBIBkQiI5O30A+BJ3y5fH/35+8uHxY/kDwR0dZ7q5uEvXENJAroif03n0d+fzUhAV+G56Tz826mMvIieV+o59iIvIKBhB278SEMCmnT4lq9vSEBjTtrsxQ0JaMap27yyIQGRCGjAghNi2SEkIBIBrbbsbFhzIwGRCIhEQEst/pBmwe0ERCIgEgGRCIhEQCQCIhEQiYCWWvzN5QW3ExCJgEgEtNqyZ7E1NxIQiYAGLDgblp1z2wV09gjVrUa0XjYM6HLmHv/7lU89IVZ+WLBjQJdzGnruNU/a5sUfNW0a0OXohl52tcM3e/2Ihe0m1V+ho743ODKgY98T6HocsvFT413MB7oKP7f/ZUeRAVP88tyMjLjjEb+zMGST5KpCeYoX0SQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkfwAO8lzWrwWhI4AAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADMklEQVR4nO3czVFUQRSA0cFyiZG4MwhMCSMwJpNwZyQm4ELLDaDC917fwT5nScF7U90fPT81dW9u7+4v8FJvph8Ar5uASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRvJ1+AJO+f/l81KXeffx01KVel31PoAPrOfxqr8imAZ2x33s2tGNA5+30hg1tF9DZe7xbQ9sFxLEERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiI5Ob27n7w9rvNND3J4Jz8yRNIPUcZXMmxgNRzrKn1nAlIPWcYWdWBgNRznvVr610YiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhkIaHASwH9v/drOnEAaOsPIqo49hWnoWFPrOfkaSENHGVzJ4QFT6y0YP7DVP4Z3YSQCIhEQiYBIBEQiIBIBkQiI5O30A+BJ3y5fH/35+8uHxY/kDwR0dZ7q5uEvXENJAroif03n0d+fzUhAV+G56Tz826mMvIieV+o59iIvIKBhB278SEMCmnT4lq9vSEBjTtrsxQ0JaMap27yyIQGRCGjAghNi2SEkIBIBrbbsbFhzIwGRCIhEQEst/pBmwe0ERCIgEgGRCIhEQCQCIhEQiYCWWvzN5QW3ExCJgEgEtNqyZ7E1NxIQiYAGLDgblp1z2wV09gjVrUa0XjYM6HLmHv/7lU89IVZ+WLBjQJdzGnruNU/a5sUfNW0a0OXohl52tcM3e/2Ihe0m1V+ho743ODKgY98T6HocsvFT413MB7oKP7f/ZUeRAVP88tyMjLjjEb+zMGST5KpCeYoX0SQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkfwAO8lzWrwWhI4AAAAASUVORK5CYII=">
+  <style>
+:root{--blue:#0c4678;--blue2:#166aa8;--ink:#163044;--muted:#637587;--bg:#edf3f8;--line:#d8e2e9;--green:#1f8a5b;--yellow:#d29b11;--orange:#d96b27;--red:#c73535;--deepred:#8c2020;--shadow:0 8px 28px rgba(27,60,86,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}.hero{background:#ffffff;color:var(--ink);padding:24px 20px;border-top:7px solid var(--blue);border-bottom:1px solid #d5e2ec;box-shadow:0 3px 18px rgba(27,60,86,.06)}.hero-inner{max-width:1050px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.hero h1{margin:.15rem 0 .25rem;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em}.hero p{margin:0;color:var(--muted)}.eyebrow{font-size:.74rem;letter-spacing:.14em;font-weight:800;color:var(--blue)}.eyebrow.dark{color:var(--blue)}.institution{font-weight:800;font-size:1.05rem;white-space:nowrap;color:var(--blue)}.shell{max-width:1050px;margin:24px auto;padding:0 18px 40px}.card{background:rgba(255,255,255,.96);border:1px solid #d6e2eb;border-radius:18px;box-shadow:0 6px 22px rgba(27,60,86,.07);padding:22px;margin:16px 0}.intro{display:flex;justify-content:space-between;align-items:center;gap:18px}.intro h2,.step h2{margin:0 0 4px}.intro p,.step-title p{margin:0;color:var(--muted)}.step-title{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}.step-title>span{display:grid;place-items:center;background:#e6f0f8;color:var(--blue);font-weight:900;border-radius:50%;width:36px;height:36px;flex:0 0 36px}.grid-2,.grid-3,.grid-4,.choice-grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}.choice-grid{grid-template-columns:repeat(2,1fr)}.choice-grid.three{grid-template-columns:repeat(3,1fr)}label{font-size:.9rem;font-weight:700;color:#30495c}input[type=number],select{width:100%;margin-top:7px;border:1px solid #c8d6e0;border-radius:11px;padding:12px;background:#fff;font-size:1rem;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(22,106,168,.12)}.with-unit{position:relative}.with-unit span{position:absolute;right:12px;top:18px;font-size:.75rem;color:var(--muted);font-weight:700}.with-unit input{padding-right:60px}.check{display:flex;gap:11px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:#fbfdff}.check:hover{border-color:#aac4d7}.check input{margin-top:4px;transform:scale(1.15)}.check span{display:flex;flex-direction:column;gap:3px}.check small{font-weight:500;color:var(--muted);line-height:1.35}.check.special{background:#f5f8ff}.secondary-check{margin-top:14px}.section-label{font-weight:900;margin:18px 0 10px;color:var(--blue)}.status,.advice{margin-top:16px;border-radius:13px;padding:14px 16px;font-weight:700}.status.neutral{background:#eef3f6;color:#526776}.status.green{background:#e8f6ef;color:#176843}.status.yellow{background:#fff8da;color:#8b6700}.status.orange{background:#fff0e5;color:#a64b12}.status.red{background:#fdeaea;color:#971f1f}.advice:empty{display:none}.advice{background:#eef6fb;color:#31556e;font-weight:650}details.info,.refs details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}summary{cursor:pointer;font-weight:800;color:var(--blue)}.mini-table{display:grid;gap:8px;margin-top:12px}.mini-table div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #edf2f5}.button-row{margin-top:14px}.linkbtn,.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;padding:11px 15px;font-weight:800;text-decoration:none;cursor:pointer}.linkbtn{background:#eaf3fb;color:var(--blue);border:1px solid #cfe1ef}.primary{border:0;background:var(--blue);color:#fff;font-size:1.05rem;padding:14px 24px}.secondary{border:1px solid #c9d6df;background:#fff;color:var(--blue)}.actionbar{display:flex;justify-content:center;margin:24px 0}.muted{font-size:.84rem;color:var(--muted)}.hidden{display:none}.results{margin-top:28px}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.result-head h2{margin:2px 0}.result-card{background:#fff;border-radius:16px;border:1px solid var(--line);border-left:7px solid var(--blue);padding:18px 20px;margin:12px 0;box-shadow:var(--shadow)}.result-card h3{margin:0 0 8px}.result-card p{margin:7px 0}.result-card ul{margin:8px 0 0;padding-left:20px}.result-card.green{border-left-color:var(--green)}.result-card.yellow{border-left-color:var(--yellow)}.result-card.orange{border-left-color:var(--orange)}.result-card.red{border-left-color:var(--red)}.result-card.deepred{border-left-color:var(--deepred)}.pill{display:inline-block;border-radius:999px;padding:5px 9px;font-weight:900;font-size:.8rem;background:#eef3f6;color:#466072;margin-bottom:6px}footer{background:#0a314f;color:#dce9f2;padding:24px;text-align:center;display:flex;flex-direction:column;gap:4px;font-size:.9rem}@media(max-width:800px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3,.choice-grid.three{grid-template-columns:1fr}.hero-inner{align-items:flex-start;flex-direction:column}.institution{font-size:.95rem}}@media(max-width:560px){.grid-2,.grid-4,.choice-grid{grid-template-columns:1fr}.card{padding:18px;border-radius:15px}.intro{align-items:flex-start;flex-direction:column}.mini-table div{grid-template-columns:1fr;gap:2px}.hero{padding:24px 18px}}@media print{.hero,.actionbar,#resetBtn,#printBtn,footer,.refs{display:none}.shell{max-width:none;margin:0}.card{box-shadow:none}.results.hidden{display:block}}
+
+.choice-grid.single{grid-template-columns:minmax(280px,1fr)}
+
+/* Ajuste visual: fondo celeste y composición centrada */
+body{background:linear-gradient(180deg,#d9eef9 0%,#eaf6fc 42%,#dceff8 100%);}
+.hero{background:#eaf6fc;text-align:center;border-top:7px solid var(--blue);}
+.hero-inner{max-width:900px;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:7px;}
+.hero h1,.hero p,.institution,.eyebrow{text-align:center;}
+.shell{max-width:920px;margin:26px auto;padding:0 22px 44px;}
+.card{text-align:center;background:rgba(255,255,255,.94);}
+.intro{justify-content:center;flex-direction:column;text-align:center;}
+.step-title{justify-content:center;align-items:center;text-align:center;}
+.step-title>div{text-align:center;}
+.section-label{text-align:center;}
+.grid-2,.grid-3,.grid-4,.choice-grid{justify-content:center;}
+label{text-align:left;}
+.check{text-align:left;}
+details.info,.refs details{text-align:left;}
+.status,.advice{text-align:center;}
+.button-row{text-align:center;}
+.result-head{justify-content:center;text-align:center;gap:18px;flex-wrap:wrap;}
+.result-card{text-align:center;border-left-width:1px;border-top:7px solid var(--blue);}
+.result-card ul{display:inline-block;text-align:left;}
+.result-card.green{border-left-color:var(--line);border-top-color:var(--green)}
+.result-card.yellow{border-left-color:var(--line);border-top-color:var(--yellow)}
+.result-card.orange{border-left-color:var(--line);border-top-color:var(--orange)}
+.result-card.red{border-left-color:var(--line);border-top-color:var(--red)}
+.result-card.deepred{border-left-color:var(--line);border-top-color:var(--deepred)}
+footer{background:#0c4678;}
+@media(max-width:800px){.hero-inner{align-items:center}.shell{max-width:700px}}
+
+
+/* BP TECHNIQUE POPUP START */
+.bp-technique{
+  display:flex;
+  justify-content:center;
+  margin:4px 0 20px;
+}
+.bp-technique-btn{
+  border:1px solid #8fc4e5;
+  background:#dff3ff;
+  color:#0c4678;
+  border-radius:14px;
+  padding:13px 24px;
+  font-size:1rem;
+  font-weight:850;
+  cursor:pointer;
+  box-shadow:0 5px 16px rgba(12,70,120,.08);
+}
+.bp-technique-btn:hover{background:#cfeeff}
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(18,43,61,.48);
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal-overlay[hidden]{display:none}
+.modal-card{
+  position:relative;
+  width:min(560px,100%);
+  background:#fff;
+  border-radius:20px;
+  padding:30px 28px;
+  text-align:center;
+  box-shadow:0 24px 70px rgba(0,0,0,.24);
+  border-top:7px solid #62b5e5;
+}
+.modal-card h2{
+  margin:0 28px 14px;
+  color:#0c4678;
+}
+.modal-card p{
+  font-size:1.05rem;
+  line-height:1.65;
+  color:#30495c;
+  margin:0 0 22px;
+}
+.modal-close{
+  position:absolute;
+  right:14px;
+  top:10px;
+  border:0;
+  background:transparent;
+  font-size:2rem;
+  line-height:1;
+  color:#6b7d8a;
+  cursor:pointer;
+}
+/* BP TECHNIQUE POPUP END */
+
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bp-technique{gap:10px;flex-wrap:wrap}
+.stride-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.emergency-check{margin-top:14px;background:#fff8f3;border-color:#f1cfbb}
+.pharm-popup-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left}
+.pharm-popup-wrap h2{margin:0 0 6px;color:var(--blue)}
+.modal-wide{width:min(980px,100%)}
+.table-scroll{overflow:auto;margin-top:10px;max-height:65vh}
+.drug-table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+.drug-table th,.drug-table td{border:1px solid #d7e3ea;padding:12px;vertical-align:top;text-align:left}
+.drug-table thead th{background:#eaf5fd;color:#0c4678;font-weight:900;position:sticky;top:0}
+.drug-table tbody tr:nth-child(even){background:#f8fbfd}
+.table-footnote{margin-top:14px;font-size:.9rem;color:#425a6b;text-align:left}
+.modal-actions{display:flex;justify-content:center;margin-top:12px}
+@media(max-width:950px){.grid-5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid-5{grid-template-columns:1fr}.pharm-popup-wrap{text-align:center;justify-content:center}}
+
+
+.risk-score-buttons{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.score-btn{font:inherit}
+.score-modal-card{width:min(1050px,96vw);max-height:92vh;overflow:auto;text-align:center}
+.score-subtitle{margin:-2px 0 16px;color:#526776}
+.score-table-wrap{overflow-x:auto;border-radius:14px;border:1px solid #cfdde6}
+.score-table{width:100%;border-collapse:collapse;min-width:760px;background:#fff;font-size:.95rem}
+.score-table th,.score-table td{border:1px solid #c9d4dc;padding:13px 10px;text-align:center;vertical-align:middle}
+.score-table thead th{background:#eef5f9;color:#17384f;font-weight:900}
+.score-table thead span{font-size:.86rem;font-weight:750}
+.score-table tbody th{background:#f7fafc;color:#18374d;font-weight:850;width:25%}
+.score-table td{font-weight:900;font-size:1rem}
+.risk-low{background:#1fc41f;color:#0a2b0a}
+.risk-moderate{background:#fff01a;color:#4d4300}
+.risk-high{background:#f01212;color:#fff}
+.risk-veryhigh{background:#981010;color:#fff}
+.score-legend{margin:16px 0 5px;font-size:1.04rem;color:#b20e0e}
+.score-note,.score-source{font-size:.86rem;color:#526776;text-align:left;margin:8px 0}
+@media(max-width:650px){.risk-score-buttons{justify-content:center}.score-modal-card{padding:24px 14px}.score-table{font-size:.84rem}}
+
+</style>
+<meta name="app-build" content="Standalone Chrome version 2026-11-01 SCORE ESC-SAC">
+
+  <meta name="theme-color" content="#5aaed6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="HTA HA">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">SERVICIO DE CARDIOLOGÍA</div>
+      <h1>Manejo de la Hipertensión Arterial</h1>
+      <p>Diagnóstico, estratificación de riesgo y tratamiento</p>
+    </div>
+    <div class="institution">Hospital Alemán</div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="bp-technique">
+    <button type="button" id="bpTechniqueBtn" class="bp-technique-btn" aria-haspopup="dialog" aria-controls="bpTechniqueModal">
+      Toma correcta de presión arterial
+    </button>
+    <a class="bp-technique-btn stride-link" href="https://www.stridebp.org" target="_blank" rel="noopener">Equipos digitales validados · STRIDE BP</a>
+  </section>
+
+  <div id="bpTechniqueModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bpTechniqueTitle" hidden>
+    <div class="modal-card">
+      <button type="button" id="bpTechniqueClose" class="modal-close" aria-label="Cerrar">×</button>
+      <h2 id="bpTechniqueTitle">Toma correcta de presión arterial</h2>
+      <p>Medir luego de 5 minutos de reposo, sentado, con espalda y pies apoyados y el brazo a la altura del corazón. Realizar 2 mediciones separadas por 1 minuto y promediarlas.</p>
+      <button type="button" id="bpTechniqueOk" class="primary">Entendido</button>
+    </div>
+  </div>
+
+  <section class="intro card">
+    <div>
+      <h2>Evaluación clínica</h2>
+      <p>Complete los datos disponibles. La app adapta la recomendación al caso y solo muestra los hallazgos presentes.</p>
+    </div>
+    <button id="resetBtn" class="secondary">Limpiar</button>
+  </section>
+
+  <section class="step card">
+    <div class="step-title"><span>1</span><div><h2>Presión arterial y clasificación</h2><p>Promedio de las mediciones en consultorio.</p></div></div>
+    <div class="grid-5">
+      <label>Edad
+        <input id="age" type="number" min="16" max="110" placeholder="años">
+      </label>
+      <label>Género
+        <select id="gender">
+          <option value="">Seleccionar</option>
+          <option value="female">Femenino</option>
+          <option value="male">Masculino</option>
+        </select>
+      </label>
+      <label>PAS
+        <div class="with-unit"><input id="sbp" type="number" min="70" max="280" placeholder="mmHg"><span>mmHg</span></div>
+      </label>
+      <label>PAD
+        <div class="with-unit"><input id="dbp" type="number" min="40" max="180" placeholder="mmHg"><span>mmHg</span></div>
+      </label>
+      <label>Medición
+        <select id="measureMethod">
+          <option value="office">Consultorio</option>
+          <option value="mapa_day">MAPA diurno</option>
+          <option value="mapa_night">MAPA nocturno</option>
+          <option value="mapa_24">MAPA 24 h</option>
+        </select>
+      </label>
+    </div>
+    <label class="check emergency-check"><input id="emergencySuspicion" type="checkbox"><span><b>Sospecha clínica de emergencia hipertensiva</b><small>Ej.: dolor torácico, edema agudo de pulmón/disnea, déficit neurológico, encefalopatía, ACV, alteración del sensorio u otro daño agudo de órgano blanco.</small></span></label>
+    <div id="classificationBox" class="status neutral">Ingrese PAS y PAD para clasificar.</div>
+    <details class="info">
+      <summary>Criterios diagnósticos por método</summary>
+      <div class="mini-table">
+        <div><b>Consultorio</b><span>≥140/90 mmHg, en al menos 2 consultas en días distintos.</span></div>
+        <div><b>MAPA diurno</b><span>≥135/85 mmHg.</span></div>
+        <div><b>MAPA nocturno</b><span>≥120/70 mmHg.</span></div>
+        <div><b>MAPA 24 h</b><span>≥130/80 mmHg.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="step card">
+    <div class="step-title"><span>2</span><div><h2>Confirmación diagnóstica</h2><p>Confirmación preferentemente con MAPA.</p></div></div>
+    <div class="grid-2">
+      <label>Resultado del MAPA
+        <select id="mapaResult">
+          <option value="none">No realizado / no disponible</option>
+          <option value="normal">Normal</option>
+          <option value="high">Compatible con HTA</option>
+        </select>
+      </label>
+      <label class="check"><input id="confirmed" type="checkbox"><span><b>HTA confirmada</b><small>Marcar si ya existe confirmación diagnóstica documentada.</small></span></label>
+    </div>
+    <div id="confirmAdvice" class="advice"></div>
+  </section>
+
+  <section class="step card">
+    <div class="step-title"><span>3</span><div><h2>Daño de órgano blanco y enfermedad asociada</h2><p>Marque únicamente lo presente.</p></div></div>
+    <div class="section-label">Daño de órgano mediado por hipertensión</div>
+    <div class="choice-grid three">
+      <label class="check"><input id="hvi" type="checkbox"><span><b>Hipertrofia ventricular izquierda</b><small>ECG o ecocardiograma.</small></span></label>
+      <label class="check"><input id="albuminuria" type="checkbox"><span><b>Albuminuria</b><small>RAC ≥30 mg/g.</small></span></label>
+      <label class="check"><input id="egfr60" type="checkbox"><span><b>ERC grado 3</b><small>TFGe entre 30 y 60 ml/min/1,73 m².</small></span></label>
+      <label class="check"><input id="vascular" type="checkbox"><span><b>Daño vascular</b><small>Placa carotídea/femoral, rigidez arterial o calcio coronario elevado.</small></span></label>
+      <label class="check"><input id="retina" type="checkbox"><span><b>Retinopatía hipertensiva</b><small>Si está documentada.</small></span></label>
+    </div>
+    <div class="section-label">Condiciones clínicas asociadas</div>
+    <div class="choice-grid three">
+      <label class="check"><input id="mi" type="checkbox"><span><b>Infarto de miocardio / enfermedad coronaria</b></span></label>
+      <label class="check"><input id="hf" type="checkbox"><span><b>Insuficiencia cardíaca</b></span></label>
+      <label class="check"><input id="stroke" type="checkbox"><span><b>ACV / AIT / deterioro cognitivo de origen vascular</b></span></label>
+      <label class="check"><input id="pad" type="checkbox"><span><b>Enfermedad arterial periférica sintomática</b></span></label>
+      <label class="check"><input id="ckd4" type="checkbox"><span><b>ERC grado 4</b><small>TFGe entre 15 y 30 ml/min/1,73 m².</small></span></label>
+    </div>
+    <details class="info">
+      <summary>Estudios complementarios sugeridos</summary>
+      <div class="mini-table">
+        <div><b>Lípidos</b><span>Colesterol total, HDL, LDL, triglicéridos y Lp(a).</span></div>
+        <div><b>Glucemia</b><span>Glucemia; HbA1c en pacientes con diabetes.</span></div>
+        <div><b>Riñón</b><span>TFGe y relación albúmina/creatinina urinaria (RAC).</span></div>
+        <div><b>Cardíacos</b><span>ECG y ecocardiograma (Clase I, evidencia A).</span></div>
+        <div><b>Fondo de ojo</b><span>Indicado solo si el paciente tiene diabetes tipo 1 o 2, o ante sospecha de encefalopatía hipertensiva, ACV o trastornos del sensorio.</span></div>
+        <div><b>Otros</b><span>Estudios complementarios adicionales según probabilidad pretest y sospecha clínica.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="step card">
+    <div class="step-title"><span>4</span><div><h2>Estratificación del riesgo cardiovascular</h2><p>Use el número de factores de riesgo convencionales y los hallazgos clínicos presentes.</p></div></div>
+    <div class="choice-grid single" style="margin-bottom:14px">
+      <label class="check"><input id="diabetes" type="checkbox"><span><b>Diabetes mellitus</b><small>Se considera factor de riesgo cardiovascular.</small></span></label>
+    </div>
+    <div class="grid-2">
+      <label>Factores de riesgo cardiovasculares convencionales
+        <select id="rfCount">
+          <option value="0">Ninguno</option>
+          <option value="1">1–2 factores</option>
+          <option value="3">≥3 factores</option>
+        </select>
+      </label>
+      <label>Riesgo calculado a 10 años (opcional)
+        <select id="calculatedRisk">
+          <option value="">No disponible</option>
+          <option value="low">&lt;5%</option>
+          <option value="high">5–10%</option>
+          <option value="veryhigh">&gt;10%</option>
+        </select>
+      </label>
+    </div>
+    <div class="button-row risk-score-buttons">
+      <a class="linkbtn" target="_blank" rel="noopener" href="https://www.paho.org/en/hearts-americas/cardiovascular-risk-calculator-app">Calcular riesgo a 10 años (HEARTS/OPS)</a>
+      <button type="button" id="scoreEscBtn" class="linkbtn score-btn" aria-haspopup="dialog" aria-controls="scoreEscModal" onclick="document.getElementById('scoreEscModal').hidden=false;document.body.style.overflow='hidden';">SCORE ESC-SAC</button>
+    </div>
+    <p class="muted">La app no sustituye una calculadora validada de riesgo. El valor ingresado se usa como información complementaria.</p>
+  </section>
+
+
+
+  <div id="scoreEscModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="scoreEscTitle" hidden onclick="if(event.target===this){this.hidden=true;document.body.style.overflow='';}">
+    <div class="modal-card score-modal-card">
+      <button type="button" id="scoreEscClose" class="modal-close" aria-label="Cerrar" onclick="document.getElementById('scoreEscModal').hidden=true;document.body.style.overflow='';">×</button>
+      <h2 id="scoreEscTitle">SCORE ESC-SAC</h2>
+      <p class="score-subtitle">Estratificación del riesgo cardiovascular según categoría de presión arterial y criterios de riesgo.</p>
+      <div class="score-table-wrap">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Criterios de RCV</th>
+              <th>PA limítrofe<br><span>PAS 130–139<br>PAD 80–89</span></th>
+              <th>Nivel 1<br><span>PAS 140–159<br>PAD 90–99</span></th>
+              <th>Nivel 2<br><span>PAS ≥160 y/o<br>PAD ≥100</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>No FR</th>
+              <td class="risk-low">Bajo<br>riesgo</td>
+              <td class="risk-low">Bajo<br>riesgo</td>
+              <td class="risk-high">Alto<br>riesgo</td>
+            </tr>
+            <tr>
+              <th>1–2 FR</th>
+              <td class="risk-low">Bajo<br>riesgo</td>
+              <td class="risk-moderate">Moderado<br>riesgo</td>
+              <td class="risk-high">Alto<br>riesgo</td>
+            </tr>
+            <tr>
+              <th>≥3 FR<br>DOBMH · DM · ERC grado 3</th>
+              <td class="risk-high">Alto<br>riesgo</td>
+              <td class="risk-high">Alto<br>riesgo</td>
+              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
+            </tr>
+            <tr>
+              <th>ECV · ERC grado ≥4</th>
+              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
+              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
+              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="score-legend"><b>Riesgo de mortalidad a 10 años:</b> moderado-bajo &lt;5%, alto 5–10% y muy alto &gt;10%.</p>
+      <p class="score-note"><b>Abreviaturas:</b> DM: diabetes mellitus; DOBMH: daño de órgano blanco mediado por hipertensión; ECV: enfermedad cardiovascular; FR: factores de riesgo; PA: presión arterial; PAS: presión arterial sistólica; PAD: presión arterial diastólica; RCV: riesgo cardiovascular.</p>
+      <p class="score-source"><b>Fuente:</b> SCORE ESC-SAC, validado por el Consenso Argentino de Hipertensión Arterial 2025.</p>
+      <button type="button" id="scoreEscOk" class="primary" onclick="document.getElementById('scoreEscModal').hidden=true;document.body.style.overflow='';">Cerrar</button>
+    </div>
+  </div>
+
+  <section class="step card">
+    <div class="step-title"><span>5</span><div><h2>Casos Especiales</h2></div></div>
+    <div class="choice-grid">
+      <label class="check special"><input id="pregnancy" type="checkbox"><span><b>Embarazo</b><small>Derivar a Cardioobstetricia. Opciones: labetalol, metildopa o nifedipina de acción prolongada; puede considerarse amlodipina. Contraindicados: IECA, ARA II y espironolactona.</small></span></label>
+      <label class="check special"><input id="frailty" type="checkbox"><span><b>Fragilidad</b><small>Modifica la intensidad del tratamiento y los objetivos de PA. En octogenarios, descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.</small></span></label>
+      <label class="check special"><input id="fertileNoContraception" type="checkbox"><span><b>Mujer en edad fértil</b><small>Si no desea método anticonceptivo, no iniciar IECA, ARA II ni ARM. Se puede iniciar tratamiento con labetalol, nifedipina de acción prolongada, alfa-metildopa o amlodipina.</small></span></label>
+    </div>
+    <label class="check secondary-check"><input id="secondaryHTN" type="checkbox"><span><b>Sospecha de HTA secundaria</b><small>Por edad &lt;40 años, HTA resistente o signos/síntomas sugestivos. Solicitar estudios específicos según la etiología sospechada.</small></span></label>
+  </section>
+
+  <section class="step card">
+    <div class="step-title"><span>6</span><div><h2>Tratamiento actual</h2><p>Permite adaptar la conducta a la situación clínica y detectar HTA resistente.</p></div></div>
+    <div class="grid-2" style="margin-bottom:14px">
+      <label>Situación clínica respecto de la HTA
+        <select id="htaScenario">
+          <option value="undiagnosed">Sin diagnóstico previo de HTA</option>
+          <option value="nonadherent">HTA conocida — no adherente</option>
+          <option value="diagnosed_untreated">HTA conocida — diagnosticado sin tratamiento</option>
+          <option value="treated">HTA conocida — recibe tratamiento</option>
+        </select>
+      </label>
+      <div class="advice" style="margin-top:0">En HTA severa asintomática, la app diferencia la conducta según este escenario.</div>
+    </div>
+    <div class="grid-3">
+      <label>Número de antihipertensivos
+        <select id="nDrugs"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 o más</option></select>
+      </label>
+      <label>Diurético incluido
+        <select id="hasDiuretic"><option value="no">No / no sé</option><option value="yes">Sí</option></select>
+      </label>
+      <label>Dosis
+        <select id="maxDose"><option value="no">No máximas / no sé</option><option value="yes">Máximas toleradas</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="actionbar"><button id="evaluateBtn" class="primary">Evaluar caso</button></section>
+
+  <section id="results" class="results hidden">
+    <div class="result-head"><div><div class="eyebrow dark">RESULTADO</div><h2>Conducta sugerida</h2></div><button id="printBtn" class="secondary">Imprimir</button></div>
+    <div id="alertCard" class="result-card"></div>
+    <div id="diagCard" class="result-card"></div>
+    <div id="riskCard" class="result-card"></div>
+    <div id="targetCard" class="result-card"></div>
+    <div id="treatmentCard" class="result-card"></div>
+    <div id="specialCard" class="result-card"></div>
+  </section>
+
+
+  <section class="card pharm-popup-section">
+    <div class="pharm-popup-wrap">
+      <div><h2>Tabla de antihipertensivos según situación clínica</h2><p class="muted">Resumen práctico basado en el Consenso Argentino de Hipertensión Arterial 2025.</p></div>
+      <button type="button" id="drugTableBtn" class="linkbtn" aria-haspopup="dialog" aria-controls="drugTableModal">Ver tabla</button>
+    </div>
+  </section>
+  <div id="drugTableModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="drugTableTitle" hidden>
+    <div class="modal-card modal-wide">
+      <button type="button" id="drugTableClose" class="modal-close" aria-label="Cerrar">×</button>
+      <h2 id="drugTableTitle">Tabla de antihipertensivos según situación clínica</h2>
+      <div class="table-scroll"><table class="drug-table"><thead><tr><th>Familia</th><th>Situaciones clínicas en las que se recomienda / prefiere</th></tr></thead><tbody>
+        <tr><td><b>IECA / ARA II</b></td><td>Enfermedad coronaria, insuficiencia cardíaca con FE reducida, hipertrofia ventricular izquierda y enfermedad renal crónica con albuminuria. <b>Contraindicados en embarazo; si la mujer en edad fértil no desea método anticonceptivo, no iniciar IECA/ARA II.</b></td></tr>
+        <tr><td><b>Calcioantagonistas dihidropiridínicos</b></td><td>Hipertensión sistólica aislada, especialmente en adultos mayores; angina crónica estable; opción útil en esquemas combinados. En embarazo: <b>nifedipina de acción prolongada</b>; puede considerarse amlodipina.</td></tr>
+        <tr><td><b>Diuréticos tiazídicos / símil tiazídicos</b></td><td>Hipertensión sistólica aislada del adulto mayor; tratamiento combinado y esquema triple.</td></tr>
+        <tr><td><b>Betabloqueantes</b></td><td>Cardiopatía isquémica, post-infarto, insuficiencia cardíaca con disfunción sistólica, fibrilación auricular o taquiarritmias. <b>Labetalol</b> es una opción en embarazo y en mujeres en edad fértil.</td></tr>
+        <tr><td><b>Antagonistas del receptor mineralocorticoide</b></td><td>Hipertensión resistente, hiperaldosteronismo primario e insuficiencia cardíaca con FE reducida. <b>Espironolactona/ARM contraindicados en embarazo y no iniciar en mujeres en edad fértil que no desean método anticonceptivo.</b></td></tr>
+        <tr><td><b>Diuréticos de asa</b></td><td>ERC avanzada, insuficiencia cardíaca o sobrecarga de volumen.</td></tr>
+        <tr><td><b>Fármacos de acción central</b></td><td><b>Metildopa</b> puede utilizarse en embarazo y en mujeres en edad fértil; otros agentes centrales en situaciones seleccionadas.</td></tr>
+        <tr><td><b>Alfabloqueantes</b></td><td>Hiperplasia prostática benigna, feocromocitoma y algunos casos de HTA resistente.</td></tr>
+      </tbody></table></div>
+      <p class="table-footnote"><b>Fuente:</b> Consenso Argentino de Hipertensión Arterial 2025. Revista de la Federación Argentina de Cardiología. 2025;54(Supl 6):5–64.</p>
+      <div class="modal-actions"><button type="button" id="drugTableOk" class="primary">Cerrar</button></div>
+    </div>
+  </div>
+
+  <section class="card refs">
+    <details>
+      <summary>Referencias</summary>
+      <ul>
+        <li>McEvoy JW, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. <i>Eur Heart J.</i> 2024.</li>
+        <li>2025 AHA/ACC High Blood Pressure Clinical Practice Guideline.</li>
+        <li>Consenso Argentino de Hipertensión Arterial 2025. Sociedad Argentina de Cardiología, Federación Argentina de Cardiología y Sociedad Argentina de Hipertensión Arterial.</li>
+        <li>WHO Guideline for the pharmacological treatment of hypertension in adults. World Health Organization.</li>
+        <li>HEARTS in the Americas. Organización Panamericana de la Salud / Organización Mundial de la Salud.</li>
+        <li>Task Force for the management of elevated blood pressure and hypertension of the European Society of Cardiology (ESC), endorsed by the European Society of Endocrinology (ESE) and the European Stroke Organisation (ESO).</li>
+      </ul>
+      <p>Las recomendaciones deben interpretarse en el contexto clínico individual y no reemplazan el juicio médico.</p>
+    </details>
+  </section>
+</main>
+
+<footer><b>Servicio de Cardiología – Hospital Alemán</b><span>Herramienta de soporte a la decisión clínica · uso profesional</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['age','gender','sbp','dbp','measureMethod','mapaResult','confirmed','emergencySuspicion','fertileNoContraception','hvi','albuminuria','egfr60','vascular','retina','mi','hf','stroke','pad','diabetes','ckd4','rfCount','calculatedRisk','pregnancy','frailty','secondaryHTN','htaScenario','nDrugs','hasDiuretic','maxDose'];
+const num=id=>Number($(id).value||0),checked=id=>$(id).checked;
+
+function classifyOffice(sbp,dbp){
+  if(!sbp||!dbp)return{label:'Sin datos',level:-1,color:'neutral'};
+  if(sbp>=180||dbp>=110)return{label:'Hipertensión severa',level:4,color:'deepred'};
+  if(sbp>=160||dbp>=100)return{label:'HTA nivel 2',level:3,color:'red'};
+  if(sbp>=140||dbp>=90)return{label:(sbp>=140&&dbp<90)?'HTA sistólica aislada / HTA nivel 1':'HTA nivel 1',level:2,color:'orange'};
+  if(sbp>=130||dbp>=80)return{label:'PA limítrofe',level:1,color:'yellow'};
+  return{label:'PA normal',level:0,color:'green'};
+}
+function methodPositive(method,sbp,dbp){const t={office:[140,90],mapa_day:[135,85],mapa_night:[120,70],mapa_24:[130,80]};const[s,d]=t[method];return sbp>=s||dbp>=d}
+function updateClassification(){
+  const sbp=num('sbp'),dbp=num('dbp'),method=$('measureMethod').value,box=$('classificationBox');
+  if(!sbp||!dbp){box.className='status neutral';box.textContent='Ingrese PAS y PAD para clasificar.';return}
+  if(method==='office'){
+    const c=classifyOffice(sbp,dbp);box.className=`status ${c.color}`;box.textContent=`${c.label} · ${sbp}/${dbp} mmHg`;
+  }else{
+    const positive=methodPositive(method,sbp,dbp),names={mapa_day:'MAPA diurno',mapa_night:'MAPA nocturno',mapa_24:'MAPA 24 h'};
+    box.className=`status ${positive?'red':'green'}`;box.textContent=`${names[method]}: ${positive?'valor compatible con HTA':'por debajo del umbral diagnóstico'} · ${sbp}/${dbp} mmHg`;
+  }
+  updateConfirmAdvice();
+}
+function updateConfirmAdvice(){
+  const sbp=num('sbp'),dbp=num('dbp'),method=$('measureMethod').value,mapa=$('mapaResult')?.value||'none';
+  if(!sbp||!dbp){$('confirmAdvice').textContent='';return}
+  let t='';
+  if(method==='office' && sbp<140 && dbp<90 && mapa==='high') t='HTA enmascarada: PA normal en consultorio con MAPA compatible con hipertensión.';
+  else if(method!=='office') t=methodPositive(method,sbp,dbp)?'El MAPA supera el umbral diagnóstico seleccionado.':'El MAPA no supera el umbral diagnóstico seleccionado.';
+  else if(sbp>=180||dbp>=110) t='Hipertensión severa (PA ≥180 y/o 110 mmHg). Si no hay sospecha clínica de emergencia hipertensiva, indicar reposo 30 minutos, repetir PA y continuar manejo ambulatorio.';
+  else if(sbp>=140||dbp>=90) t='Confirmar preferentemente con MAPA.';
+  else if(mapa==='normal') t='PA de consultorio normal y MAPA normal.';
+  else t='PA de consultorio por debajo del umbral de HTA. Si el MAPA es elevado, corresponde a HTA enmascarada.';
+  $('confirmAdvice').textContent=t;
+}
+function riskFromGrid(categoryLevel,rfGroup,hasHmodDmCkd3,hasClinical){
+  if(hasClinical)return{label:'Muy alto',score:3,color:'deepred'};
+  if(hasHmodDmCkd3||rfGroup>=3){if(categoryLevel>=3)return{label:'Muy alto',score:3,color:'deepred'};return{label:'Alto',score:2,color:'red'}}
+  if(rfGroup===1){if(categoryLevel>=3)return{label:'Alto',score:2,color:'red'};if(categoryLevel===2)return{label:'Moderado',score:1,color:'yellow'};return{label:'Bajo',score:0,color:'green'}}
+  if(categoryLevel>=3)return{label:'Alto',score:2,color:'red'};
+  return{label:'Bajo',score:0,color:'green'};
+}
+function hmodItems(){const a=[];if(checked('hvi'))a.push('Hipertrofia ventricular izquierda');if(checked('albuminuria'))a.push('Albuminuria');if(checked('egfr60'))a.push('ERC grado 3 (TFGe 30–60 ml/min/1,73 m²)');if(checked('vascular'))a.push('Daño vascular documentado');if(checked('retina'))a.push('Retinopatía hipertensiva');return a}
+function clinicalItems(){const a=[];if(checked('mi'))a.push('Infarto de miocardio / enfermedad coronaria');if(checked('hf'))a.push('Insuficiencia cardíaca');if(checked('stroke'))a.push('ACV / AIT / deterioro cognitivo de origen vascular');if(checked('pad'))a.push('Enfermedad arterial periférica sintomática');if(checked('ckd4'))a.push('ERC grado 4 (TFGe 15–30 ml/min/1,73 m²)');return a}
+function diseaseItems(){return clinicalItems()}
+function card(id,title,pill,color,html){const el=$(id);el.className=`result-card ${color}`;el.innerHTML=`<span class="pill">${pill}</span><h3>${title}</h3>${html}`}
+
+function evaluate(){
+  const age=num('age'),gender=$('gender')?.value||'',sbp=num('sbp'),dbp=num('dbp'),method=$('measureMethod').value,mapa=$('mapaResult')?.value||'none',htaScenario=$('htaScenario')?.value||'undiagnosed';
+  if(!sbp||!dbp){alert('Ingrese PAS y PAD.');return}
+  const office=method==='office',cat=classifyOffice(sbp,dbp),hmods=hmodItems(),clinical=clinicalItems(),diseases=diseaseItems(),hasHmod=hmods.length>0,hasHmodDmCkd3=hasHmod||checked('diabetes')||checked('egfr60'),hasClinical=clinical.length>0,rfGroup=Number($('rfCount').value);
+  let risk=riskFromGrid(cat.level,rfGroup,hasHmodDmCkd3,hasClinical);const cr=$('calculatedRisk').value;if(cr==='high'&&risk.score<2)risk={label:'Alto',score:2,color:'red'};if(cr==='veryhigh')risk={label:'Muy alto',score:3,color:'deepred'};
+
+  const severe=office&&(sbp>=180||dbp>=110),emergency=checked('emergencySuspicion');
+  if(severe && emergency){
+    card('alertCard','Sospecha de emergencia hipertensiva','CONDUCTA INMEDIATA','deepred',`<p><b>PA ${sbp}/${dbp} mmHg con sospecha clínica de daño agudo de órgano blanco.</b></p><p>Evaluar como posible emergencia hipertensiva y derivar a un ámbito de urgencias según el cuadro clínico.</p>`);
+  }else if(severe){
+    let severeDrug='<li>Según el caso clínico, la evolución individual y el criterio médico, puede considerarse una dosis única de <b>amlodipina, perindopril o labetalol</b>.</li>';
+    if(checked('pregnancy')) severeDrug='<li>En embarazo, si se decide tratamiento farmacológico según el contexto: <b>labetalol, metildopa o nifedipina de acción prolongada</b>; puede considerarse amlodipina. <b>No indicar IECA, ARA II ni ARM/espironolactona.</b></li>';
+    else if(gender==='female' && checked('fertileNoContraception')) severeDrug='<li>Si no desea método anticonceptivo, <b>no iniciar IECA, ARA II ni ARM</b>. Se puede iniciar tratamiento con <b>labetalol, nifedipina de acción prolongada, alfa-metildopa o amlodipina</b>.</li>';
+
+    let scenarioAdvice='';
+    if(htaScenario==='undiagnosed'){
+      scenarioAdvice='<li><b>Paciente sin diagnóstico previo:</b> descartar condiciones agudas que puedan explicar la elevación de la PA —dolor, estrés, ansiedad, administración reciente de corticoides o consumo de sustancias presoras—. Luego, iniciar tratamiento antihipertensivo crónico con monoterapia o combinación de dos fármacos según el riesgo basal y el contexto clínico, y programar control posterior.</li>';
+    }else if(htaScenario==='nonadherent'){
+      scenarioAdvice='<li><b>HTA conocida — paciente no adherente:</b> reiniciar su medicación antihipertensiva habitual, revisar causas de falta de adherencia y programar control ambulatorio.</li>';
+    }else if(htaScenario==='diagnosed_untreated'){
+      scenarioAdvice='<li><b>HTA conocida — diagnosticado sin tratamiento:</b> iniciar tratamiento antihipertensivo crónico de acuerdo con su riesgo basal y el esquema terapéutico recomendado.</li>';
+    }else if(htaScenario==='treated'){
+      scenarioAdvice='<li><b>HTA conocida — ya recibe tratamiento:</b> ajustar dosis o indicar una combinación de fármacos de acuerdo con el esquema terapéutico recomendado, luego de revisar adherencia, tolerancia y causas reversibles de mal control.</li>';
+    }
+
+    card('alertCard','Hipertensión severa','CONDUCTA INMEDIATA','red',`<p><b>PA ${sbp}/${dbp} mmHg (≥180 y/o 110 mmHg), sin sospecha clínica de emergencia hipertensiva.</b></p><ul><li>Indicar reposo durante 30 minutos y repetir la PA.</li><li>Control y seguimiento ambulatorio. <b>No indicar derivación de rutina a la Guardia de Emergencias.</b></li>${severeDrug}${scenarioAdvice}<li>Optimizar el tratamiento médico integral según el riesgo basal.</li><li>Seguimiento con su médico de cabecera y pautas de alarma.</li></ul>`);
+  }else if(emergency){
+    card('alertCard','Sospecha clínica de emergencia hipertensiva','CONDUCTA INMEDIATA','red','<p>La sospecha de daño agudo de órgano blanco requiere evaluación prioritaria, independientemente de que la PA sea menor de 180/110 mmHg.</p>');
+  }else card('alertCard','Sin criterios cargados de emergencia hipertensiva','CONDUCTA INMEDIATA','green','<p>No se seleccionó sospecha clínica de emergencia hipertensiva.</p>');
+
+  let diagText='';
+  const masked = office && sbp<140 && dbp<90 && mapa==='high';
+  if(masked){diagText=`<b>HTA enmascarada:</b> PA de consultorio ${sbp}/${dbp} mmHg (por debajo del umbral de HTA) con MAPA compatible con hipertensión.`;}
+  else if(method!=='office') diagText=methodPositive(method,sbp,dbp)?`El ${$('measureMethod').selectedOptions[0].text} está por encima del umbral diagnóstico.`:`El ${$('measureMethod').selectedOptions[0].text} está por debajo del umbral diagnóstico.`;
+  else {diagText=`${cat.label} en consultorio (${sbp}/${dbp} mmHg).`;if(cat.level>=2&&!checked('confirmed')&&cat.level<4)diagText+=' Confirmar preferentemente con MAPA.';if(checked('confirmed'))diagText+=' HTA marcada como confirmada.';if(mapa==='normal'&&cat.level>=2)diagText+=' El MAPA informado es normal.';}
+  card('diagCard','Diagnóstico y confirmación','DIAGNÓSTICO',masked?'orange':cat.color,`<p>${diagText}</p>`);
+
+  const reasons=[];if(cat.level>=1)reasons.push(cat.label);if(masked)reasons.push('HTA enmascarada por MAPA');if(rfGroup===1)reasons.push('1–2 factores de riesgo cardiovasculares');if(rfGroup>=3)reasons.push('≥3 factores de riesgo cardiovasculares');if(checked('diabetes'))reasons.push('Diabetes mellitus');reasons.push(...hmods,...diseases);if(cr==='high')reasons.push('Riesgo calculado a 10 años 5–10%');if(cr==='veryhigh')reasons.push('Riesgo calculado a 10 años >10%');
+  let rhtml=`<p><b>Riesgo ${risk.label.toLowerCase()}.</b></p>`;if(reasons.length)rhtml+=`<p>Se justifica por los datos presentes:</p><ul>${reasons.map(x=>`<li>${x}</li>`).join('')}</ul>`;card('riskCard','Riesgo cardiovascular','ESTRATIFICACIÓN',risk.color,rhtml);
+
+  let target='';if(checked('frailty'))target='Paciente frágil: individualizar PAS y PAD según tolerancia y comorbilidades. En octogenarios, descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.';else if(age>=80)target='Objetivo inicial: PAS 140–150 mmHg y PAD <80 mmHg. Si se tolera, considerar PAS 130–139 mmHg; precaución si PAD <70 mmHg. Descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.';else target='Entre 16 y 79 años: objetivo primario <140/90 mmHg; objetivo deseable <130/80 mmHg si se tolera.';target+=' No buscar de rutina objetivos <120/70 mmHg.';card('targetCard','Objetivo de presión arterial','OBJETIVO','green',`<p>${target}</p>`);
+
+  const pregnancy=checked('pregnancy'),fertileNoContraception=checked('fertileNoContraception'),nDrugs=Number($('nDrugs').value),hasDiur=$('hasDiuretic').value==='yes',maxDose=$('maxDose').value==='yes';let thtml='',tcolor='green';
+  if(pregnancy){
+    thtml='<p><b>Embarazo:</b> derivar a Cardioobstetricia.</p><p>Tratamiento antihipertensivo: <b>labetalol, metildopa o nifedipina de acción prolongada</b>; puede considerarse amlodipina según el caso clínico.</p><p><b>Contraindicados: IECA, ARA II y espironolactona.</b></p>';tcolor='orange'
+  }
+  else if(gender==='female' && fertileNoContraception){
+    const highOrVery=risk.score>=2;
+    if(nDrugs>=3&&hasDiur&&maxDose&&(office?(sbp>=140||dbp>=90):methodPositive(method,sbp,dbp))){
+      thtml='<p><b>Mujer en edad fértil sin método anticonceptivo: no iniciar IECA, ARA II ni ARM.</b></p><p><b>Sospecha de HTA resistente.</b> Revisar adherencia, fenómeno de guardapolvo blanco, sustancias presoras y causas secundarias. El esquema debe individualizarse utilizando fármacos compatibles con potencial embarazo y evitando IECA, ARA II y ARM; considerar evaluación especializada.</p>';
+      tcolor='deepred'
+    }else if(cat.level>=3||highOrVery||(checked('confirmed')&&cat.level>=2)||masked){
+      thtml='<p><b>Mujer en edad fértil sin método anticonceptivo: no iniciar IECA, ARA II ni ARM.</b></p><p>Cambios de estilo de vida + tratamiento farmacológico según el caso. Se puede iniciar tratamiento con <b>labetalol, nifedipina de acción prolongada, alfa-metildopa o amlodipina</b>. Si requiere combinación, seleccionar fármacos compatibles e individualizar según comorbilidades y tolerancia.</p>';
+      tcolor='orange'
+    }else if(cat.level===2&&risk.score===0){
+      thtml='<p><b>Mujer en edad fértil sin método anticonceptivo: no iniciar IECA, ARA II ni ARM.</b></p><p>HTA nivel 1 de bajo riesgo: cambios en el estilo de vida y seguimiento. Si se decide iniciar tratamiento farmacológico, considerar labetalol, nifedipina de acción prolongada, alfa-metildopa o amlodipina según el caso clínico.</p>';
+      tcolor='yellow'
+    }else{
+      thtml='<p><b>Mujer en edad fértil sin método anticonceptivo: no iniciar IECA, ARA II ni ARM.</b></p><p>Priorizar cambios en el estilo de vida y seguimiento. Si se indica tratamiento farmacológico, considerar labetalol, nifedipina de acción prolongada, alfa-metildopa o amlodipina según el contexto clínico.</p>';
+      tcolor='green'
+    }
+  }
+  else{const highOrVery=risk.score>=2;if(nDrugs>=3&&hasDiur&&maxDose&&(office?(sbp>=140||dbp>=90):methodPositive(method,sbp,dbp))){thtml='<p><b>Sospecha de HTA resistente.</b></p><ul><li>Descartar fenómeno de guardapolvo blanco, esquema terapéutico subóptimo, sustancias presoras y HTA secundaria.</li><li>Si se confirma HTA resistente verdadera: cuarta droga de elección, espironolactona 25–50 mg/día.</li><li>Si no tolera espironolactona por ginecomastia: eplerenona 25–50 mg/día.</li><li>Con TFGe <30 ml/min: considerar clortalidona 12,5–25 mg/día.</li><li>Si persiste mal control: quinta droga según comorbilidades; considerar derivación a centro de hipertensión.</li></ul>';tcolor='deepred'}else if(cat.level>=3||highOrVery||(checked('confirmed')&&cat.level>=2)||masked){if(checked('frailty')||age>=80||(cat.level===2&&risk.score===0)){thtml='<p><b>Cambios de estilo de vida + monoterapia.</b></p><p>Reservar monoterapia para HTA nivel 1 de bajo riesgo, pacientes frágiles y octogenarios. En octogenarios, descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.</p>';tcolor='yellow'}else{thtml='<p><b>Cambios de estilo de vida + tratamiento farmacológico.</b></p><p>En la mayoría: combinación inicial de dos fármacos a dosis bajas, preferentemente en un solo comprimido:</p><ul><li>IECA o ARA II + antagonista cálcico dihidropiridínico, o</li><li>IECA o ARA II + diurético tiazídico/símil tiazida.</li></ul><p>Si no controla: combinación triple (IECA/ARA II + AC DHP + tiazida/símil tiazida).</p><p>Betabloqueantes: considerar cuando exista una indicación específica.</p>';tcolor='orange'}}else if(cat.level===2&&risk.score===0){thtml='<p><b>HTA nivel 1 de bajo riesgo:</b> cambios en el estilo de vida. Si la PA persiste elevada, considerar inicio farmacológico; la monoterapia es una opción.</p>';tcolor='yellow'}else{thtml='<p><b>Priorizar cambios en el estilo de vida y seguimiento.</b> La indicación farmacológica depende de confirmación diagnóstica, persistencia de la elevación y riesgo cardiovascular.</p>';tcolor='green'}}
+  thtml += '<p><b>Optimizar el tratamiento médico integral según el riesgo basal.</b></p>';
+  card('treatmentCard','Tratamiento recomendado','TRATAMIENTO',tcolor,thtml);
+
+  const sp=[];if(pregnancy)sp.push('<b>Embarazo:</b> derivar a Cardioobstetricia. Opciones: labetalol, metildopa o nifedipina de acción prolongada; puede considerarse amlodipina. Contraindicados: IECA, ARA II y espironolactona.');if(checked('frailty'))sp.push('<b>Fragilidad:</b> individualizar objetivos; en octogenarios descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.');if(gender==='female'&&fertileNoContraception)sp.push('<b>Mujer en edad fértil:</b> si no desea método anticonceptivo, no iniciar IECA, ARA II ni ARM. Se puede iniciar tratamiento con labetalol, nifedipina de acción prolongada, alfa-metildopa o amlodipina.');if(checked('secondaryHTN')||(age&&age<40))sp.push('<b>Posible HTA secundaria:</b> solicitar estudios específicos orientados por la etiología sospechada.');if(checked('diabetes')||emergency)sp.push('<b>Fondo de ojo:</b> indicado por diabetes o por sospecha de encefalopatía hipertensiva/ACV/trastorno del sensorio.');if(nDrugs>=3&&hasDiur&&maxDose)sp.push('<b>HTA resistente:</b> descartar guardapolvo blanco, esquema subóptimo, sustancias presoras y causas secundarias.');
+  if(sp.length){card('specialCard','Consideraciones especiales','ENFOQUE','orange',`<ul>${sp.map(x=>`<li>${x}</li>`).join('')}</ul>`);$('specialCard').style.display=''}else $('specialCard').style.display='none';
+  $('results').classList.remove('hidden');$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetAll(){ids.forEach(id=>{const el=$(id);if(!el)return;if(el.type==='checkbox')el.checked=false;else if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});$('results').classList.add('hidden');updateClassification();updateConfirmAdvice()}
+['sbp','dbp','measureMethod','mapaResult'].forEach(id=>$(id).addEventListener('input',updateClassification));$('evaluateBtn').addEventListener('click',evaluate);$('resetBtn').addEventListener('click',resetAll);$('printBtn').addEventListener('click',()=>window.print());if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+
+/* BP TECHNIQUE POPUP START */
+(() => {
+  const modal = document.getElementById("bpTechniqueModal");
+  const openBtn = document.getElementById("bpTechniqueBtn");
+  const closeBtn = document.getElementById("bpTechniqueClose");
+  const okBtn = document.getElementById("bpTechniqueOk");
+
+  const openModal = () => {
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+  const closeModal = () => {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  openBtn?.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", closeModal);
+  okBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && !modal.hidden) closeModal();
+  });
+})();
+/* BP TECHNIQUE POPUP END */
+
+(() => {
+  const modal=document.getElementById('drugTableModal'),openBtn=document.getElementById('drugTableBtn'),closeBtn=document.getElementById('drugTableClose'),okBtn=document.getElementById('drugTableOk');
+  const openModal=()=>{if(modal){modal.hidden=false;document.body.style.overflow='hidden'}};
+  const closeModal=()=>{if(modal){modal.hidden=true;document.body.style.overflow=''}};
+  openBtn?.addEventListener('click',openModal);closeBtn?.addEventListener('click',closeModal);okBtn?.addEventListener('click',closeModal);
+  modal?.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal&&!modal.hidden)closeModal()});
+})();
+
+
+(() => {
+  const modal = document.getElementById("scoreEscModal");
+  const openBtn = document.getElementById("scoreEscBtn");
+  const closeBtn = document.getElementById("scoreEscClose");
+  const okBtn = document.getElementById("scoreEscOk");
+  const openModal = () => { if (!modal) return; modal.hidden = false; document.body.style.overflow = "hidden"; };
+  const closeModal = () => { if (!modal) return; modal.hidden = true; document.body.style.overflow = ""; };
+  openBtn?.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", closeModal);
+  okBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && modal && !modal.hidden) closeModal(); });
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+
+</body>
+</html>
