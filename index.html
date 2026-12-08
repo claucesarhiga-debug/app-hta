@@ -142,15 +142,7 @@ footer{background:#0c4678;}
 @media(max-width:650px){.risk-score-buttons{justify-content:center}.score-modal-card{padding:24px 14px}.score-table{font-size:.84rem}}
 
 </style>
-<meta name="app-build" content="Standalone Chrome version 2026-11-01 SCORE ESC-SAC">
-
-  <meta name="theme-color" content="#5aaed6">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="HTA HA">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon-192.png">
-
+<meta name="app-build" content="HTA 2026-12-08 SCORE ESC-SAC automático iOS fix">
 </head>
 <body>
 <header class="hero">
@@ -277,11 +269,14 @@ footer{background:#0c4678;}
     </details>
   </section>
 
+  
   <section class="step card">
-    <div class="step-title"><span>4</span><div><h2>Estratificación del riesgo cardiovascular</h2><p>Use el número de factores de riesgo convencionales y los hallazgos clínicos presentes.</p></div></div>
+    <div class="step-title"><span>4</span><div><h2>Estratificación del riesgo cardiovascular</h2><p>El SCORE ESC-SAC se calcula automáticamente con la PA y los datos clínicos cargados.</p></div></div>
+
     <div class="choice-grid single" style="margin-bottom:14px">
       <label class="check"><input id="diabetes" type="checkbox"><span><b>Diabetes mellitus</b><small>Se considera factor de riesgo cardiovascular.</small></span></label>
     </div>
+
     <div class="grid-2">
       <label>Factores de riesgo cardiovasculares convencionales
         <select id="rfCount">
@@ -290,75 +285,17 @@ footer{background:#0c4678;}
           <option value="3">≥3 factores</option>
         </select>
       </label>
-      <label>Riesgo calculado a 10 años (opcional)
-        <select id="calculatedRisk">
-          <option value="">No disponible</option>
-          <option value="low">&lt;5%</option>
-          <option value="high">5–10%</option>
-          <option value="veryhigh">&gt;10%</option>
-        </select>
-      </label>
-    </div>
-    <div class="button-row risk-score-buttons">
-      <a class="linkbtn" target="_blank" rel="noopener" href="https://www.paho.org/en/hearts-americas/cardiovascular-risk-calculator-app">Calcular riesgo a 10 años (HEARTS/OPS)</a>
-      <button type="button" id="scoreEscBtn" class="linkbtn score-btn" aria-haspopup="dialog" aria-controls="scoreEscModal" onclick="document.getElementById('scoreEscModal').hidden=false;document.body.style.overflow='hidden';">SCORE ESC-SAC</button>
-    </div>
-    <p class="muted">La app no sustituye una calculadora validada de riesgo. El valor ingresado se usa como información complementaria.</p>
-  </section>
-
-
-
-  <div id="scoreEscModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="scoreEscTitle" hidden onclick="if(event.target===this){this.hidden=true;document.body.style.overflow='';}">
-    <div class="modal-card score-modal-card">
-      <button type="button" id="scoreEscClose" class="modal-close" aria-label="Cerrar" onclick="document.getElementById('scoreEscModal').hidden=true;document.body.style.overflow='';">×</button>
-      <h2 id="scoreEscTitle">SCORE ESC-SAC</h2>
-      <p class="score-subtitle">Estratificación del riesgo cardiovascular según categoría de presión arterial y criterios de riesgo.</p>
-      <div class="score-table-wrap">
-        <table class="score-table">
-          <thead>
-            <tr>
-              <th>Criterios de RCV</th>
-              <th>PA limítrofe<br><span>PAS 130–139<br>PAD 80–89</span></th>
-              <th>Nivel 1<br><span>PAS 140–159<br>PAD 90–99</span></th>
-              <th>Nivel 2<br><span>PAS ≥160 y/o<br>PAD ≥100</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>No FR</th>
-              <td class="risk-low">Bajo<br>riesgo</td>
-              <td class="risk-low">Bajo<br>riesgo</td>
-              <td class="risk-high">Alto<br>riesgo</td>
-            </tr>
-            <tr>
-              <th>1–2 FR</th>
-              <td class="risk-low">Bajo<br>riesgo</td>
-              <td class="risk-moderate">Moderado<br>riesgo</td>
-              <td class="risk-high">Alto<br>riesgo</td>
-            </tr>
-            <tr>
-              <th>≥3 FR<br>DOBMH · DM · ERC grado 3</th>
-              <td class="risk-high">Alto<br>riesgo</td>
-              <td class="risk-high">Alto<br>riesgo</td>
-              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
-            </tr>
-            <tr>
-              <th>ECV · ERC grado ≥4</th>
-              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
-              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
-              <td class="risk-veryhigh">Muy alto<br>riesgo</td>
-            </tr>
-          </tbody>
-        </table>
+      <div id="scoreEscAuto" class="status neutral" aria-live="polite">
+        SCORE ESC-SAC: toma automáticamente la PAS/PAD ingresadas arriba.
       </div>
-      <p class="score-legend"><b>Riesgo de mortalidad a 10 años:</b> moderado-bajo &lt;5%, alto 5–10% y muy alto &gt;10%.</p>
-      <p class="score-note"><b>Abreviaturas:</b> DM: diabetes mellitus; DOBMH: daño de órgano blanco mediado por hipertensión; ECV: enfermedad cardiovascular; FR: factores de riesgo; PA: presión arterial; PAS: presión arterial sistólica; PAD: presión arterial diastólica; RCV: riesgo cardiovascular.</p>
-      <p class="score-source"><b>Fuente:</b> SCORE ESC-SAC, validado por el Consenso Argentino de Hipertensión Arterial 2025.</p>
-      <button type="button" id="scoreEscOk" class="primary" onclick="document.getElementById('scoreEscModal').hidden=true;document.body.style.overflow='';">Cerrar</button>
     </div>
-  </div>
 
-  <section class="step card">
+    <div class="button-row">
+      <a class="linkbtn" target="_blank" rel="noopener" href="https://www.paho.org/en/hearts-americas/cardiovascular-risk-calculator-app">Calcular riesgo a 10 años (HEARTS/OPS)</a>
+    </div>
+    <p class="muted">El SCORE ESC-SAC se actualiza automáticamente al modificar la PA, los FRCV, diabetes, DOBMH, ERC o enfermedad cardiovascular establecida.</p>
+  </section>
+<section class="step card">
     <div class="step-title"><span>5</span><div><h2>Casos Especiales</h2></div></div>
     <div class="choice-grid">
       <label class="check special"><input id="pregnancy" type="checkbox"><span><b>Embarazo</b><small>Derivar a Cardioobstetricia. Opciones: labetalol, metildopa o nifedipina de acción prolongada; puede considerarse amlodipina. Contraindicados: IECA, ARA II y espironolactona.</small></span></label>
@@ -451,7 +388,7 @@ footer{background:#0c4678;}
 <footer><b>Servicio de Cardiología – Hospital Alemán</b><span>Herramienta de soporte a la decisión clínica · uso profesional</span></footer>
 <script>
 const $=id=>document.getElementById(id);
-const ids=['age','gender','sbp','dbp','measureMethod','mapaResult','confirmed','emergencySuspicion','fertileNoContraception','hvi','albuminuria','egfr60','vascular','retina','mi','hf','stroke','pad','diabetes','ckd4','rfCount','calculatedRisk','pregnancy','frailty','secondaryHTN','htaScenario','nDrugs','hasDiuretic','maxDose'];
+const ids=['age','gender','sbp','dbp','measureMethod','mapaResult','confirmed','emergencySuspicion','fertileNoContraception','hvi','albuminuria','egfr60','vascular','retina','mi','hf','stroke','pad','diabetes','ckd4','rfCount','pregnancy','frailty','secondaryHTN','htaScenario','nDrugs','hasDiuretic','maxDose'];
 const num=id=>Number($(id).value||0),checked=id=>$(id).checked;
 
 function classifyOffice(sbp,dbp){
@@ -498,11 +435,96 @@ function clinicalItems(){const a=[];if(checked('mi'))a.push('Infarto de miocardi
 function diseaseItems(){return clinicalItems()}
 function card(id,title,pill,color,html){const el=$(id);el.className=`result-card ${color}`;el.innerHTML=`<span class="pill">${pill}</span><h3>${title}</h3>${html}`}
 
+
+function scoreEscAutomatico(){
+  const box=$('scoreEscAuto');
+  if(!box) return null;
+
+  const sbp=num('sbp'), dbp=num('dbp');
+  if(!sbp || !dbp){
+    box.className='status neutral';
+    box.innerHTML='<b>SCORE ESC-SAC:</b> complete PAS/PAD arriba para calcular el riesgo.';
+    return null;
+  }
+
+  // La matriz SCORE ESC-SAC utilizada en la app comienza en PA 130/80.
+  let categoryLevel;
+  let paLabel;
+  if(sbp>=160 || dbp>=100){
+    categoryLevel=3;
+    paLabel='HTA nivel 2';
+  } else if(sbp>=140 || dbp>=90){
+    categoryLevel=2;
+    paLabel='HTA nivel 1';
+  } else if(sbp>=130 || dbp>=80){
+    categoryLevel=1;
+    paLabel='PA limítrofe';
+  } else {
+    box.className='status green';
+    box.innerHTML='<b>SCORE ESC-SAC:</b> PA &lt;130/80 mmHg. Esta categoría no está incluida en la matriz ESC-SAC utilizada.';
+    return null;
+  }
+
+  const rfGroup=Number($('rfCount')?.value || 0);
+  const hasDobmh =
+    checked('hvi') ||
+    checked('albuminuria') ||
+    checked('egfr60') ||
+    checked('vascular') ||
+    checked('retina');
+
+  const hasDm=checked('diabetes');
+  const hasCkd3=checked('egfr60');
+
+  const hasClinical =
+    checked('mi') ||
+    checked('hf') ||
+    checked('stroke') ||
+    checked('pad') ||
+    checked('ckd4');
+
+  const risk=riskFromGrid(
+    categoryLevel,
+    rfGroup,
+    hasDobmh || hasDm || hasCkd3,
+    hasClinical
+  );
+
+  const reason=[];
+  if(hasClinical){
+    if(checked('mi')) reason.push('enfermedad coronaria/IAM');
+    if(checked('hf')) reason.push('insuficiencia cardíaca');
+    if(checked('stroke')) reason.push('ACV/AIT/deterioro cognitivo vascular');
+    if(checked('pad')) reason.push('enfermedad arterial periférica sintomática');
+    if(checked('ckd4')) reason.push('ERC grado 4');
+  } else {
+    if(rfGroup>=3) reason.push('≥3 FRCV');
+    else if(rfGroup===1) reason.push('1–2 FRCV');
+    if(hasDm) reason.push('diabetes');
+    if(hasDobmh) reason.push('DOBMH');
+    if(hasCkd3) reason.push('ERC grado 3');
+    if(!reason.length) reason.push('sin FRCV adicionales');
+  }
+
+  const colorClass = risk.color==='deepred' ? 'red' : risk.color;
+  box.className='status '+colorClass;
+  box.innerHTML =
+    '<b>SCORE ESC-SAC automático: '+risk.label+' riesgo</b><br>' +
+    '<span style="font-weight:600">'+paLabel+' · '+reason.join(' · ')+'</span>';
+
+  return risk;
+}
+
+function actualizarScoreEscAutomatico(){
+  scoreEscAutomatico();
+}
+
 function evaluate(){
+  actualizarScoreEscAutomatico();
   const age=num('age'),gender=$('gender')?.value||'',sbp=num('sbp'),dbp=num('dbp'),method=$('measureMethod').value,mapa=$('mapaResult')?.value||'none',htaScenario=$('htaScenario')?.value||'undiagnosed';
   if(!sbp||!dbp){alert('Ingrese PAS y PAD.');return}
   const office=method==='office',cat=classifyOffice(sbp,dbp),hmods=hmodItems(),clinical=clinicalItems(),diseases=diseaseItems(),hasHmod=hmods.length>0,hasHmodDmCkd3=hasHmod||checked('diabetes')||checked('egfr60'),hasClinical=clinical.length>0,rfGroup=Number($('rfCount').value);
-  let risk=riskFromGrid(cat.level,rfGroup,hasHmodDmCkd3,hasClinical);const cr=$('calculatedRisk').value;if(cr==='high'&&risk.score<2)risk={label:'Alto',score:2,color:'red'};if(cr==='veryhigh')risk={label:'Muy alto',score:3,color:'deepred'};
+  let risk=riskFromGrid(cat.level,rfGroup,hasHmodDmCkd3,hasClinical);
 
   const severe=office&&(sbp>=180||dbp>=110),emergency=checked('emergencySuspicion');
   if(severe && emergency){
@@ -535,7 +557,7 @@ function evaluate(){
   else {diagText=`${cat.label} en consultorio (${sbp}/${dbp} mmHg).`;if(cat.level>=2&&!checked('confirmed')&&cat.level<4)diagText+=' Confirmar preferentemente con MAPA.';if(checked('confirmed'))diagText+=' HTA marcada como confirmada.';if(mapa==='normal'&&cat.level>=2)diagText+=' El MAPA informado es normal.';}
   card('diagCard','Diagnóstico y confirmación','DIAGNÓSTICO',masked?'orange':cat.color,`<p>${diagText}</p>`);
 
-  const reasons=[];if(cat.level>=1)reasons.push(cat.label);if(masked)reasons.push('HTA enmascarada por MAPA');if(rfGroup===1)reasons.push('1–2 factores de riesgo cardiovasculares');if(rfGroup>=3)reasons.push('≥3 factores de riesgo cardiovasculares');if(checked('diabetes'))reasons.push('Diabetes mellitus');reasons.push(...hmods,...diseases);if(cr==='high')reasons.push('Riesgo calculado a 10 años 5–10%');if(cr==='veryhigh')reasons.push('Riesgo calculado a 10 años >10%');
+  const reasons=[];if(cat.level>=1)reasons.push(cat.label);if(masked)reasons.push('HTA enmascarada por MAPA');if(rfGroup===1)reasons.push('1–2 factores de riesgo cardiovasculares');if(rfGroup>=3)reasons.push('≥3 factores de riesgo cardiovasculares');if(checked('diabetes'))reasons.push('Diabetes mellitus');reasons.push(...hmods,...diseases);
   let rhtml=`<p><b>Riesgo ${risk.label.toLowerCase()}.</b></p>`;if(reasons.length)rhtml+=`<p>Se justifica por los datos presentes:</p><ul>${reasons.map(x=>`<li>${x}</li>`).join('')}</ul>`;card('riskCard','Riesgo cardiovascular','ESTRATIFICACIÓN',risk.color,rhtml);
 
   let target='';if(checked('frailty'))target='Paciente frágil: individualizar PAS y PAD según tolerancia y comorbilidades. En octogenarios, descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.';else if(age>=80)target='Objetivo inicial: PAS 140–150 mmHg y PAD <80 mmHg. Si se tolera, considerar PAS 130–139 mmHg; precaución si PAD <70 mmHg. Descartar hipotensión ortostática antes de iniciar tratamiento farmacológico.';else target='Entre 16 y 79 años: objetivo primario <140/90 mmHg; objetivo deseable <130/80 mmHg si se tolera.';target+=' No buscar de rutina objetivos <120/70 mmHg.';card('targetCard','Objetivo de presión arterial','OBJETIVO','green',`<p>${target}</p>`);
@@ -625,15 +647,28 @@ function resetAll(){ids.forEach(id=>{const el=$(id);if(!el)return;if(el.type==='
   modal?.addEventListener("click", e => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && modal && !modal.hidden) closeModal(); });
 })();
-</script>
 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./sw.js").catch(function(){});
+
+['sbp','dbp','rfCount','diabetes','hvi','albuminuria','egfr60','vascular','retina','mi','hf','stroke','pad','ckd4']
+  .forEach(id=>{
+    const el=$(id);
+    if(!el) return;
+    el.addEventListener(el.tagName==='SELECT' ? 'change' : 'input', actualizarScoreEscAutomatico);
+    if(el.type==='checkbox') el.addEventListener('change', actualizarScoreEscAutomatico);
   });
-}
-</script>
+actualizarScoreEscAutomatico();
 
+
+
+// Recalcular también cuando el navegador restaura valores de formulario (frecuente en iOS/Safari).
+window.addEventListener('pageshow', actualizarScoreEscAutomatico);
+window.addEventListener('focus', actualizarScoreEscAutomatico);
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden) actualizarScoreEscAutomatico();
+});
+setTimeout(actualizarScoreEscAutomatico, 0);
+setTimeout(actualizarScoreEscAutomatico, 300);
+
+</script>
 </body>
 </html>
